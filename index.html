@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seher | Namaz Vakitleri & Ezan</title>
+<meta name="description" content="Seher; namaz vakitleri, ezan bildirimi, kıble pusulası, Kur'an, dini oyunlar ve widget'larla sade ve güvenilir bir namaz vakti uygulaması.">
+<meta property="og:title" content="Seher | Namaz Vakitleri & Ezan">
+<meta property="og:description" content="Namaz vakitleri, ezan, kıble, Kur'an ve dini oyunlar tek uygulamada.">
+<meta property="og:image" content="img/ikon.png">
+<meta name="theme-color" content="#0b1530">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0b1530;--bg2:#07112a;--panel:#12224a;--line:rgba(255,217,138,.22);
+  --fg:#eef1f8;--muted:#aab4cc;--gold:#FFD98A;--gold2:#E0A63A;
+  --serif:'Noto Serif',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--gold)}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0}
+
+/* Üst bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(7,17,42,.92);border-bottom:1px solid rgba(255,255,255,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:var(--serif);font-weight:700;font-size:20px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--gold)}
+
+/* Giriş */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(120% 70% at 75% 0%,rgba(80,110,190,.45),transparent 60%),
+  linear-gradient(180deg,#14275a 0%,var(--bg) 70%)}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:
+  radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 42%,#fff,transparent),
+  radial-gradient(1.4px 1.4px at 46% 12%,#fff,transparent),radial-gradient(1px 1px at 64% 30%,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 82% 14%,#fff,transparent),radial-gradient(1px 1px at 90% 48%,#fff,transparent),
+  radial-gradient(1px 1px at 6% 60%,#fff,transparent),radial-gradient(1.3px 1.3px at 38% 70%,#fff,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:64px 72px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:30px;padding:5px 12px;background:rgba(255,217,138,.06)}
+.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.1;margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.play{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:14px;text-decoration:none;color:#2a1b04;
+  background:linear-gradient(135deg,#FFE7A6,var(--gold2));font-weight:600;box-shadow:0 10px 26px rgba(224,166,58,.28)}
+.play svg{width:26px;height:26px}
+.play small{display:block;font-size:11px;font-weight:500;opacity:.8;line-height:1.1}
+.play b{display:block;font-size:17px;line-height:1.2}
+.ghost{color:var(--fg);text-decoration:none;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);font-weight:500}
+.ghost:hover{border-color:var(--gold)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:14px;color:var(--muted)}
+.facts span::before{content:"✦ ";color:var(--gold)}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;padding:8px;background:#050b1c;
+  box-shadow:0 0 0 1px rgba(255,217,138,.3),0 30px 70px rgba(0,0,0,.55);position:relative}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:27px}
+.phone::after{content:"";position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,217,138,.16),transparent);z-index:-1}
+
+/* Bölümler */
+section{padding-block:72px}
+.shead{text-align:center;max-width:640px;margin:0 auto 40px}
+.shead .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.shead h2{font-size:clamp(28px,4.4vw,40px);margin:8px 0 10px}
+.shead p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.f i{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,217,138,.12);color:var(--gold);font-style:normal}
+.f i svg{width:24px;height:24px}
+.f h3{font-size:19px}
+.f p{margin:0;color:var(--muted);font-size:15px}
+
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;-webkit-overflow-scrolling:touch}
+.shots figure{margin:0;flex:none;width:220px;scroll-snap-align:center;display:flex;flex-direction:column;gap:10px}
+.shots img{width:220px;height:391px;object-fit:cover;border-radius:22px;border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.shots figcaption{font-size:14px;color:var(--muted);text-align:center}
+
+.trust{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.tbox{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.t{border-top:2px solid var(--gold2);padding-top:14px}
+.t h3{font-size:18px;margin-bottom:6px}
+.t p{margin:0;color:var(--muted);font-size:15px}
+
+.cta2{text-align:center;background:radial-gradient(80% 120% at 50% 100%,rgba(224,166,58,.18),transparent 70%),var(--bg2);border-top:1px solid rgba(255,255,255,.06)}
+.cta2 h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.cta2 p{color:var(--muted);margin:0 0 24px}
+.cta2 .cta{justify-content:center}
+
+footer{background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:var(--muted)}
+.mail{user-select:all;color:var(--fg)}
+
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding-block:44px 56px}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .cta,.facts{justify-content:center}
+  .grid,.tbox{grid-template-columns:1fr 1fr}
+  .top nav{display:none}
+}
+@media (max-width:540px){.grid,.tbox{grid-template-columns:1fr}section{padding-block:56px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/ikon.png" alt="">Seher</a>
+    <nav><a href="#ozellikler">Özellikler</a><a href="#ekranlar">Ekranlar</a><a href="#gizlilik">Gizlilik</a><a href="#iletisim">İletişim</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="stars"></div>
+  <div class="wrap">
+    <div>
+      <span class="kicker">Namaz Vakitleri & Ezan</span>
+      <h1>Vakit yaklaşırken <em>Seher</em> hatırlatır.</h1>
+      <p class="lead">Bulunduğun ilçeye göre namaz vakitleri, vaktinde ezan, kıble pusulası, Kur'an ve dini kelime oyunları. Sade, hızlı ve kişisel verini toplamayan bir uygulama.</p>
+      <div class="cta">
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.ezanvakti.app" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.9 3-11.6 6.6c-.4.2-.8.3-1.1.2l9.8-9.8zm0-2.2-9.8-9.8c.3-.1.7 0 1.1.2l11.6 6.6-2.9 3zm4.1-2.3 3.1 1.8c.9.5.9 1.7 0 2.2l-3.1 1.8-3.1-3 3.1-2.8z"/></svg>
+          <span><small>Hemen indir</small><b>Google Play</b></span></a>
+        <a class="ghost" href="#ozellikler">Neler var?</a>
+      </div>
+      <div class="facts"><span>81 il ve tüm ilçeler</span><span>Diyanet usulü hesap</span><span>İnternetsiz çalışır</span></div>
+    </div>
+    <div class="phone"><img src="img/n.jpg" alt="Seher uygulamasında Vakitler ekranı: gün yayı ve geri sayım"></div>
+  </div>
+</div>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <div class="shead"><span class="k">Özellikler</span><h2>Günün her vaktinde yanında</h2><p>İhtiyacın olan her şey tek uygulamada, gereksiz kalabalık olmadan.</p></div>
+    <div class="grid">
+      <div class="f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6.5V9M5.6 10.2l1.6 1.6M18.4 10.2l-1.6 1.6"/></svg></i><h3>Namaz vakitleri</h3><p>Gün yayında ilerleyen güneşle sıradaki vakte kalan süre, imsakiye ve aylık takvim.</p></div>
+      <div class="f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></i><h3>Vaktinde ezan</h3><p>Her vakit için ayrı bildirim, vakitten önce hatırlatma ve istersen kendi ezan sesin.</p></div>
+      <div class="f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i><h3>Kıble pusulası</h3><p>Telefonunun pusulasıyla bulunduğun yerden Kâbe'nin yönünü bul.</p></div>
+      <div class="f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg></i><h3>Kur'an ve rehber</h3><p>Kur'an okuma ve dinleme, dualar, sureler, ilmihal ve sık sorulan sorular.</p></div>
+      <div class="f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></i><h3>Dini oyunlar</h3><p>Harf Çarkı, Kelime Avı ve Dini Bulmaca. Her bölümde en az 12 kelime.</p></div>
+      <div class="f"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h6M7 13h10M7 16h4"/></svg></i><h3>Widget'lar</h3><p>Ana ekranın için sekiz farklı tasarım. Renk ve saydamlık senin elinde.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ekranlar" style="padding-top:24px">
+  <div class="wrap">
+    <div class="shead"><span class="k">Ekranlar</span><h2>Bir göz at</h2><p>Kaydırarak uygulamanın ekranlarını gez.</p></div>
+    <div class="shots">
+      <figure><img src="img/n.jpg" alt="Vakitler ekranı" loading="lazy"><figcaption>Vakitler gün yayında</figcaption></figure>
+      <figure><img src="img/wow.jpg" alt="Harf Çarkı oyunu" loading="lazy"><figcaption>Dini kelime oyunları</figcaption></figure>
+      <figure><img src="img/t.jpg" alt="Araçlar ekranı" loading="lazy"><figcaption>Her şey tek yerde</figcaption></figure>
+      <figure><img src="img/p.jpg" alt="Namaz takibi" loading="lazy"><figcaption>Namaz takibi</figcaption></figure>
+      <figure><img src="img/k.jpg" alt="Kıble pusulası" loading="lazy"><figcaption>Kıble pusulası</figcaption></figure>
+      <figure><img src="img/g.jpg" alt="Widget seçimi" loading="lazy"><figcaption>Widget'lar</figcaption></figure>
+      <figure><img src="img/x.jpg" alt="Dini Asistan" loading="lazy"><figcaption>Dini Asistan</figcaption></figure>
+      <figure><img src="img/j.jpg" alt="Ramazan imsakiyesi" loading="lazy"><figcaption>Ramazan imsakiyesi</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="gizlilik" class="trust">
+  <div class="wrap">
+    <div class="shead"><span class="k">Güven</span><h2>Verin sende kalır</h2><p>Seher hesap açtırmaz, konumunu sunucuya göndermez.</p></div>
+    <div class="tbox">
+      <div class="t"><h3>Hesap yok</h3><p>Kayıt olmadan, e-posta vermeden hemen kullanmaya başlarsın.</p></div>
+      <div class="t"><h3>Konum telefonda</h3><p>Vakitler cihazında hesaplanır; seçtiğin ilçe yalnızca telefonunda saklanır.</p></div>
+      <div class="t"><h3>Açık politika</h3><p>Reklam ve hutbe bağlantıları dahil ne yaptığımızı <a href="gizlilik.html">gizlilik politikasında</a> anlattık.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta2">
+  <div class="wrap">
+    <h2>Seher'i telefonuna kur</h2>
+    <p>Ücretsiz. Android 10 ve üzeri.</p>
+    <div class="cta"><a class="play" href="https://play.google.com/store/apps/details?id=com.ezanvakti.app" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7-9.5-9.7zm10.6 10.8 2.9 3-11.6 6.6c-.4.2-.8.3-1.1.2l9.8-9.8zm0-2.2-9.8-9.8c.3-.1.7 0 1.1.2l11.6 6.6-2.9 3zm4.1-2.3 3.1 1.8c.9.5.9 1.7 0 2.2l-3.1 1.8-3.1-3 3.1-2.8z"/></svg>
+      <span><small>Hemen indir</small><b>Google Play</b></span></a></div>
+  </div>
+</section>
+</main>
+
+<footer id="iletisim">
+  <div class="wrap">
+    <div>© 2026 Seher Uygulamaları · İletişim: <span class="mail">destek.seher@gmail.com</span></div>
+    <nav><a href="gizlilik.html">Gizlilik Politikası</a><a href="https://play.google.com/store/apps/details?id=com.ezanvakti.app">Google Play</a></nav>
+  </div>
+</footer>
+</body>
+</html>

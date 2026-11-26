@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.png">
+<title>Seher Gizlilik Politikası</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}
+/* Layout: tek sütun hukuki belge, solda kısa içindekiler yok; üstte özet kutusu, altta numaralı olmayan bölümler */
+:root{
+  --bg:#f4f6f7; --surface:#ffffff; --fg:#17262b; --muted:#5a6b71;
+  --accent:#0f6b5c; --accent-soft:#dcefeb; --line:#d9e1e3;
+  --display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1d; --surface:#16252a; --fg:#e6eeef; --muted:#97aaae;
+  --accent:#4fc3ad; --accent-soft:#17343049; --line:#26393e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1d; --surface:#16252a; --fg:#e6eeef; --muted:#97aaae;
+  --accent:#4fc3ad; --accent-soft:#17343049; --line:#26393e; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:8px}
+.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:var(--display);font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.meta{color:var(--muted);font-size:14px;margin:0}
+.sum{background:var(--accent-soft);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.sum h2{margin:0;font-size:15px;font-family:var(--display)}
+.sum ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+section{display:flex;flex-direction:column;gap:10px;min-width:0}
+h2{font-family:var(--display);font-size:21px;margin:0;text-wrap:balance}
+p{margin:0}
+ul.l{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.ph{background:var(--accent-soft);border-radius:4px;padding:0 5px;font-weight:500}
+.en{border-top:1px solid var(--line);padding-top:24px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<main>
+<header>
+  <span class="tag">Seher | Namaz Vakitleri &amp; Ezan</span>
+  <h1>Gizlilik Politikası</h1>
+  <p class="meta">Son güncelleme: 19 Kasım 2026 · Sürüm 1.6</p>
+</header>
+
+<div class="sum">
+  <h2>Kısaca</h2>
+  <ul>
+    <li>Hesap açmanız gerekmez. Ad, e-posta veya telefon istemeyiz.</li>
+    <li>Ücretsiz sürümde bazı sayfalarda Google AdMob reklamları gösterilir. Ezan, namaz takibi, Kur'an ve kıble ekranlarında reklam yoktur. Premium kullanıcılara reklam gösterilmez.</li>
+    <li>Analitik (kullanım takibi) aracı kullanmayız.</li>
+    <li>Namaz takibi, kaza, hatim ve ayarlarınız yalnızca telefonunuzda durur.</li>
+    <li>Konumunuz yalnızca vakit, kıble ve yakındaki camiler için kullanılır.</li>
+    <li>Yapay zekâ sorusu sorarsanız yalnızca o soru işlenmek üzere sunucumuza gider.</li>
+  </ul>
+</div>
+
+<section>
+  <h2>Kimiz</h2>
+  <p>Seher uygulamasının geliştiricisi <b>Muhammet Emin Batuk</b>. Gizlilikle ilgili sorular için: <b>destek.seher@gmail.com</b>.</p>
+</section>
+
+<section>
+  <h2>Hangi verileri işleriz</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Veri</th><th>Ne için</th><th>Nerede</th></tr></thead>
+    <tbody>
+      <tr><td>Yaklaşık/kesin konum (izin verirseniz)</td><td>Namaz vakitleri, kıble yönü, yakındaki camiler</td><td>Vakit ve kıble hesabı cihazda yapılır. Yakındaki camiler için koordinat OpenStreetMap (Overpass) hizmetine gönderilir.</td></tr>
+      <tr><td>Yapay zekâya yazdığınız soru</td><td>Sorunuza yanıt üretmek</td><td>Cloudflare üzerindeki sunucumuza gider, yapay zekâ modeli tarafından işlenir. Yanıt sonrası sorunuzu kendi amaçlarımızla saklamayız.</td></tr>
+      <tr><td>Premium kodu ve rastgele cihaz kimliği</td><td>Premium özelliklerin doğrulanması</td><td>Cloudflare sunucumuzda (KV) tutulur. Ad veya e-posta ile eşleşmez.</td></tr>
+      <tr><td>Kur'an metni isteği</td><td>Sure ve ayet metinlerini getirmek</td><td>api.alquran.cloud hizmetine istek gider. Bu istek kişisel veri içermez, ancak teknik olarak IP adresiniz o hizmetin sunucusunda görünür.</td></tr>
+      <tr><td>Reklam kimliği, IP adresi, cihaz ve uygulama bilgileri</td><td>Reklam göstermek, reklam sahtekârlığını önlemek ve ölçmek</td><td>Google AdMob (Google LLC) tarafından işlenir. Avrupa Ekonomik Alanı ve İngiltere'de kişiselleştirilmiş reklam için önce onayınız istenir. Seçiminizi uygulamada Ayarlar &gt; Hakkında &gt; Reklam gizlilik seçenekleri'nden değiştirebilirsiniz. Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz. Ayrıntılar: Google'ın iş ortağı sitelerindeki veri kullanımı politikası (policies.google.com/technologies/partner-sites).</td></tr>
+      <tr><td>Cuma hutbesi isteği</td><td>Hutbeleri uygulama içinde göstermek</td><td>Hutbe listesi ve PDF dosyaları Diyanet İşleri Başkanlığı'nın sitesinden (diyanet.gov.tr) çekilir. Bu istek kişisel veri içermez, ancak IP adresiniz o sitenin sunucusunda görünür.</td></tr>
+      <tr><td>Namaz takibi, kaza borcu, hatim, zikir, ayarlar</td><td>Uygulamanın çalışması</td><td>Yalnızca cihazınızda. Sunucuya gönderilmez.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>İzinler ve neden istenir</h2>
+  <ul class="l">
+    <li><b>Konum:</b> bulunduğunuz yere göre vakit, kıble ve yakın camiler.</li>
+    <li><b>Bildirimler, tam zamanlı alarm, ön plan servisi:</b> ezan ve hatırlatıcıların tam vaktinde çalması.</li>
+    <li><b>Rahatsız Etme erişimi (isteğe bağlı):</b> namaz sırasında telefonu otomatik sessize alıp süre bitince geri açmak.</li>
+    <li><b>Titreşim:</b> bildirim ve zikir geri bildirimi.</li>
+  </ul>
+  <p>İzinleri istediğiniz zaman Android ayarlarından kapatabilirsiniz. Uygulama, verilmeyen izne bağlı özellik dışında çalışmaya devam eder.</p>
+</section>
+
+<section>
+  <h2>Yedekleme</h2>
+  <p>Ayarlar bölümündeki yedek, verilerinizi tek bir metin olarak üretir. Bu metni nereye kaydedeceğinizi siz seçersiniz. Biz yedeğinizi görmeyiz ve saklamayız.</p>
+</section>
+
+<section>
+  <h2>Üçüncü taraf paylaşımı</h2>
+  <p>Verilerinizi satmayız. Yalnızca yukarıdaki tabloda geçen hizmetler (Cloudflare, OpenStreetMap/Overpass, AlQuran Cloud, Diyanet İşleri Başkanlığı, Google AdMob) işlevin gerektirdiği ölçüde veri alır. Namaz takibi, ad, konum seçimi ve diğer kişisel kayıtlarınız reklam ortağıyla paylaşılmaz. Premium satışı eklendiğinde ödeme işlemi Google Play üzerinden yapılır ve kart bilgilerinizi biz görmeyiz.</p>
+</section>
+
+<section>
+  <h2>Saklama ve silme</h2>
+  <p>Cihazdaki veriler uygulamayı kaldırdığınızda veya uygulama verilerini temizlediğinizde silinir. Sunucudaki Premium kayıtları yalnızca doğrulama için tutulur. Silinmesini istiyorsanız yukarıdaki e-postaya yazın.</p>
+</section>
+
+<section>
+  <h2>Çocuklar</h2>
+  <p>Uygulama özellikle çocuklara yönelik değildir ve çocuklardan bilerek kişisel veri toplamaz.</p>
+</section>
+
+<section>
+  <h2>Değişiklikler</h2>
+  <p>Politika değişirse bu sayfa güncellenir ve üstteki tarih değişir. Önemli değişiklikler uygulama güncellemesinde duyurulur.</p>
+</section>
+
+<section class="en">
+  <h2>English summary</h2>
+  <p>Seher needs no account and has no analytics. The free version shows Google AdMob ads on some screens (never on adhan, prayer tracking, Quran or Qibla screens, and never to Premium users); AdMob processes the advertising ID, IP address and device information, and asks for consent where required (EEA/UK). Prayer tracking, make-up prayers, Quran-reading progress and settings stay on your device. Location is used only to calculate prayer times and Qibla locally and, if you open the nearby mosques feature, coordinates are sent to OpenStreetMap's Overpass service. Questions you type to the AI assistant are sent to our Cloudflare server for processing. A Premium code and a random device ID are stored on that server to verify Premium. Quran text is fetched from api.alquran.cloud. We do not sell data. The app is not directed to children. Contact: <b>destek.seher@gmail.com</b>.</p>
+</section>
+</main>
+
+</body>
+</html>
